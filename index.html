@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursor 好啊!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            gap: 2rem;
+        }
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+        }
+        .calculator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        input {
+            padding: 0.5rem 1rem;
+            font-size: 1.2rem;
+            border: 2px solid #333;
+            border-radius: 5px;
+            width: 200px;
+        }
+        button {
+            padding: 0.5rem 2rem;
+            font-size: 1.2rem;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #555;
+        }
+        #result {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            min-height: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>cursor好啊!</h1>
+    <div class="calculator">
+        <input type="number" id="numberInput" placeholder="请输入数字">
+        <button onclick="calculateSquare()">计算平方</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        function calculateSquare() {
+            const input = document.getElementById('numberInput');
+            const resultDiv = document.getElementById('result');
+            const number = parseFloat(input.value);
+            
+            if (isNaN(number)) {
+                resultDiv.textContent = '请输入有效的数字！';
+                resultDiv.style.color = 'red';
+            } else {
+                const square = number * number;
+                resultDiv.textContent = `${number} 的平方是：${square}`;
+                resultDiv.style.color = 'black';
+            }
+        }
+        
+        // 支持按 Enter 键计算
+        document.getElementById('numberInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calculateSquare();
+            }
+        });
+    </script>
+</body>
+</html>
