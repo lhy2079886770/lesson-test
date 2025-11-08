@@ -32,6 +32,12 @@
             border-radius: 5px;
             width: 200px;
         }
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
         button {
             padding: 0.5rem 2rem;
             font-size: 1.2rem;
@@ -49,14 +55,23 @@
             margin-top: 1rem;
             min-height: 2rem;
         }
+        #remainderResult {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            min-height: 2rem;
+        }
     </style>
 </head>
 <body>
     <h1>cursor好啊!</h1>
     <div class="calculator">
         <input type="number" id="numberInput" placeholder="请输入数字">
-        <button onclick="calculateSquare()">计算平方</button>
+        <div class="buttons">
+            <button onclick="calculateSquare()">计算平方</button>
+            <button onclick="calculateRemainder()">计算除以2的余数</button>
+        </div>
         <div id="result"></div>
+        <div id="remainderResult"></div>
     </div>
     <script>
         function calculateSquare() {
@@ -70,6 +85,21 @@
             } else {
                 const square = number * number;
                 resultDiv.textContent = `${number} 的平方是：${square}`;
+                resultDiv.style.color = 'black';
+            }
+        }
+        
+        function calculateRemainder() {
+            const input = document.getElementById('numberInput');
+            const resultDiv = document.getElementById('remainderResult');
+            const number = parseFloat(input.value);
+            
+            if (isNaN(number)) {
+                resultDiv.textContent = '请输入有效的数字！';
+                resultDiv.style.color = 'red';
+            } else {
+                const remainder = number % 2;
+                resultDiv.textContent = `${number} 除以 2 的余数是：${remainder}`;
                 resultDiv.style.color = 'black';
             }
         }
